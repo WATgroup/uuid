@@ -29,7 +29,8 @@ var Max = UUID{
 
 // UUID layout variants.
 const (
-	VariantNCS uint32 = iota
+	VariantUnknown int32 = iota - 1
+	VariantNCS
 	VariantRFC4122
 	VariantMicrosoft
 	VariantFuture
@@ -52,16 +53,18 @@ func (u UUID) Version() byte {
 }
 
 // Variant returns UUID layout variant.
-func (u UUID) Variant() uint32 {
+func (u UUID) Variant() int32 {
 	switch {
 	case (u[8] & 0x80) == 0x00:
 		return VariantNCS
 	case (u[8]&0xc0)|0x80 == 0x80:
 		return VariantRFC4122
-	case (u[8]&0xe0)|0xc0 == 0xc0:
+	case (u[8] & 0xE0) == 0xc0:
 		return VariantMicrosoft
+	case 0xe0 == (u[8] & 0xe0):
+		return VariantFuture
 	}
-	return VariantFuture
+	return VariantUnknown
 }
 
 // Bytes returns bytes slice representation of UUID.

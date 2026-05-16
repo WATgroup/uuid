@@ -24,10 +24,10 @@ import (
 // NewV4 returns random generated UUID.
 func NewV4() UUID {
 	var u UUID
-	rand.Read(u[:])
+	randomBits(u[:])
 	u.SetVersion(4)
-	// 	u.SetVariant()
-	u[8] = (u[8] & 0x3f) | 0x80 // Variant is 10
+	u.SetVariant()
+	// u[8] = (u[8] & 0x3f) | 0x80 // Variant is 10
 
 	return u
 }
@@ -35,9 +35,10 @@ func NewV4() UUID {
 // NewRandom returns a Random (Version 4) UUID.
 func NewRandom() UUID {
 	var u UUID
-	rand.Read(u[:])
+	randomBits(u[:])
 	u.SetVersion(4)
-	u[8] = (u[8] & 0x3f) | 0x80 // Variant is 10
+	u.SetVariant()
+	// u[8] = (u[8] & 0x3f) | 0x80 // Variant is 10
 	return u
 }
 
